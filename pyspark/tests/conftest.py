@@ -7,7 +7,8 @@ from pathlib import Path
 
 PYSPARK_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PYSPARK_DIR))
-os.environ.setdefault("SAS_OUTPUT_DIR", tempfile.mkdtemp(prefix="sas_pyspark_tests_"))
+os.environ["SAS_OUTPUT_DIR"] = tempfile.mkdtemp(prefix="sas_pyspark_tests_")
+os.environ.pop("SAS_LEARN_DIR", None)
 os.environ.setdefault("MPLBACKEND", "Agg")
 
 import pytest  # noqa: E402
