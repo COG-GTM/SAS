@@ -15,9 +15,9 @@ from pathlib import Path
 PYSPARK_DIR = Path(__file__).resolve().parents[1]
 REPO_DIR = PYSPARK_DIR.parent
 
-DATA_DIR = Path(os.environ.get("SAS_DATA_DIR", REPO_DIR / "Data"))
-OUTPUT_DIR = Path(os.environ.get("SAS_OUTPUT_DIR", PYSPARK_DIR / "output"))
-LEARN_DIR = Path(os.environ.get("SAS_LEARN_DIR", OUTPUT_DIR / "learn"))
+DATA_DIR = Path(os.environ.get("SAS_DATA_DIR", REPO_DIR / "Data")).resolve()
+OUTPUT_DIR = Path(os.environ.get("SAS_OUTPUT_DIR", PYSPARK_DIR / "output")).resolve()
+LEARN_DIR = Path(os.environ.get("SAS_LEARN_DIR", OUTPUT_DIR / "learn")).resolve()
 REFERENCE_DIR = PYSPARK_DIR / "datasets" / "reference"
 
 _SAS_ROOT = re.compile(r"^[a-z]:[\\/]+books[\\/]+learning[\\/]*", re.IGNORECASE)

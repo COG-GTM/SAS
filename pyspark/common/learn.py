@@ -11,13 +11,13 @@ from pathlib import Path
 
 from pyspark.sql import DataFrame
 
-from .paths import LEARN_DIR
+from .paths import LEARN_DIR, OUTPUT_DIR
 from .session import get_spark
 
 
 def path(name: str, lib: str = "learn") -> str:
-    """Location of ``lib.name``; libraries other than LEARN sit next to it."""
-    root = LEARN_DIR if lib.lower() == "learn" else LEARN_DIR.parent / lib.lower()
+    """Location of ``lib.name``; libraries other than LEARN live under ``SAS_OUTPUT_DIR``."""
+    root = LEARN_DIR if lib.lower() == "learn" else OUTPUT_DIR / lib.lower()
     return str(root / name.lower())
 
 
