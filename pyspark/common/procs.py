@@ -178,8 +178,8 @@ def means(
     keys = by + class_
     df, sorts = _apply_formats(df, keys, formats)
     if not missing:
-        for k in keys:
-            df = df.filter(F.col(k).isNotNull())
+        for k in class_:
+            df = df.filter(F.col(f"__sort_{k}").isNotNull())
     names = [stat_name(s) for s in stats]
     parts = []
     for i, v in enumerate(var):
@@ -220,8 +220,8 @@ def means_output(
     stats = list(stats or [(s, None) for s in DEFAULT_STATS])
     df, _ = _apply_formats(df, by + class_, formats)
     if not missing:
-        for k in by + class_:
-            df = df.filter(F.col(k).isNotNull())
+        for k in class_:
+            df = df.filter(F.col(f"__sort_{k}").isNotNull())
     subsets = [c for r in range(len(class_) + 1) for c in itertools.combinations(class_, r)]
     if nway:
         subsets = [tuple(class_)]
@@ -268,8 +268,8 @@ def freq(
     w = F.sum(F.col(weight)) if weight else F.count(F.lit(1))
     n_missing = 0
     if not missing:
-        n_missing = df.filter(F.col(var).isNull()).count()
-        df = df.filter(F.col(var).isNotNull())
+        n_missing = df.filter(F.col(sort).isNull()).count()
+        df = df.filter(F.col(sort).isNotNull())
     g = df.groupBy(var).agg(
         w.cast("double").alias("Frequency"),
         F.min(sort).alias("__sort"),
