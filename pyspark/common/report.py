@@ -126,7 +126,7 @@ class Output:
         ids = [id] if isinstance(id, str) else list(id or [])
         bys = [by] if isinstance(by, str) else list(by or [])
         cols = ids + [c for c in (var or [c for c in pdf.columns if c not in ids + bys]) if c not in ids]
-        cols = [c for c in cols if c in pdf.columns]
+        cols = list(dict.fromkeys(c for c in cols if c in pdf.columns))
         pdf[[b for b in bys if b not in cols] + cols].to_csv(self.path(name, "csv"), index=False)
         parts = []
         groups = [((), pdf)] if not bys else list(pdf.groupby(bys, sort=False, dropna=False))
