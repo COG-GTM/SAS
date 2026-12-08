@@ -239,9 +239,11 @@ def test_ch16_means_class_with_format(run):
 def test_ch17_one_way_freq(run):
     r = run("17-1")
     survey = lpd("survey")
+    likert = {"1": "Strongly disagree", "2": "Disagree", "3": "No opinion", "4": "Agree", "5": "Strongly agree"}
+    labels = {"Gender": {"M": "Male", "F": "Female"}, "Ques1": likert, "Ques5": likert}
     for v in ("Gender", "Ques1", "Ques5"):
         got = spark_pd(r[v])
-        counts = survey[v].value_counts()
+        counts = survey[v].map(labels[v]).value_counts()
         assert freq_dict(r[v], v) == counts.to_dict()
         assert got["Percent"].sum() == pytest.approx(100)
         assert got["CumFrequency"].iloc[-1] == counts.sum()

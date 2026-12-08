@@ -3,15 +3,20 @@
 from pyspark.sql import functions as F
 
 from common import learn
-from common.formats import value_format
+from common.formats import ValueFormat, put_col, value_format
 from common.procs import crosstab, freq
 from common.registry import program
 from common.report import Output
 from common.sas_input import datalines
 from common.session import get_spark
+from datasets.learn_formats import TABLE_FORMATS
 
 out = Output("ch17")
 QUES = ["Ques1", "Ques2", "Ques3"]
+SURVEY_FORMATS = {
+    c: f if isinstance(f, ValueFormat) else (lambda col, f=f: put_col(col, f))
+    for c, f in TABLE_FORMATS["survey"].items()
+}
 GENDER = value_format("$Gender", "'F' = 'Female' 'M' = 'Male'")
 LIKERT = value_format(
     "$Likert",
@@ -42,7 +47,9 @@ def _tables(df, specs, section, title, nocum=False, nopercent=False, **kw):
 def program_17_1():
     """PROC FREQ with all the defaults (every variable)."""
     survey = learn.load("survey")
-    return _tables(survey, [(c, None) for c in survey.columns], "17-1", "PROC FREQ with all the Defaults")
+    return _tables(
+        survey, [(c, SURVEY_FORMATS.get(c)) for c in survey.columns], "17-1", "PROC FREQ with all the Defaults"
+    )
 
 
 @program("17-2")
@@ -50,7 +57,7 @@ def program_17_2():
     """TABLES statement with NOCUM."""
     return _tables(
         learn.load("survey"),
-        [(c, None) for c in ["Gender"] + QUES],
+        [(c, SURVEY_FORMATS[c]) for c in ["Gender"] + QUES],
         "17-2",
         "Adding a TABLES Statement and the NOCUM Tables Option",
         nocum=True,
