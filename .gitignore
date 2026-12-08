@@ -1,0 +1,10 @@
+# PySpark port: generated output and local junk
+pyspark/output/
+spark-warehouse/
+metastore_db/
+derby.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
