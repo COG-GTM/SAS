@@ -46,7 +46,9 @@ def exp_informat(text):
     if text is None or not text.strip():
         return None
     num = float(text)
-    return YEAREXP(text) if 1946 <= num <= 1952 else num
+    if 1946 <= num <= 1952:
+        return YEAREXP(text)
+    return num if "." in text else num / 10
 
 
 @program("22-1")
