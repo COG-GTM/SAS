@@ -8,6 +8,8 @@ import sys
 import time
 import traceback
 
+from pyspark.sql import DataFrame
+
 import chapters
 import solutions
 from common.registry import REGISTRY
@@ -28,7 +30,9 @@ def main(argv: list[str]) -> int:
         for prog in [p for p in REGISTRY if p.module == name and p.func]:
             start = time.time()
             try:
-                prog.func()
+                for value in (prog.func() or {}).values():
+                    if isinstance(value, DataFrame):
+                        value.count()
                 print(f"ok    {name:22} {prog.number:7} {prog.name} ({time.time() - start:.1f}s)")
             except Exception:  # noqa: BLE001
                 failures += 1
