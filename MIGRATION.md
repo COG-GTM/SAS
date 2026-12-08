@@ -50,7 +50,7 @@ active session.
 ```bash
 cd pyspark
 pip install -r requirements.txt          # PySpark 4 needs JDK 17
-python -m datasets.create_datasets       # LEARN library -> output/learn/*.parquet
+python -m datasets.create_datasets       # LEARN library -> output/learn/<table>/ (Parquet)
 python run_all.py                        # every program and solution (or: python run_all.py ch03 solutions.ch12)
 python -m pytest tests                   # full test-suite
 ```
