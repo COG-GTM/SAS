@@ -340,6 +340,8 @@ class _Cursor:
             self.next_line()
         text = self.text
         if self.dsd:
+            while " " not in self.delims and self.col < len(text) and text[self.col] == " ":
+                self.col += 1
             if self.col < len(text) and text[self.col] == '"':
                 end = text.find('"', self.col + 1)
                 end = len(text) if end < 0 else end
