@@ -359,7 +359,7 @@ class _Cursor:
             self.col += 1
         start = self.col
         if ampersand:
-            m = re.compile(r"(\s\s|$)").search(text, start)
+            m = re.compile(f"[{re.escape(''.join(self.delims))}]{{2}}|$").search(text, start)
             end = m.start()
         else:
             end = start
@@ -463,7 +463,7 @@ def _convert(raw: str | None, field: Field, lengths: dict[str, int], yearcutoff:
         if length is None:
             length = inf.width if inf is not None and inf.width else 8
         value = value[:length].rstrip()
-        return value or None
+        return None if value == "." and (inf is None or inf.name != "char") else value or None
     if inf is None:
         return parse_number(raw)
     return inf.read(raw, yearcutoff)
