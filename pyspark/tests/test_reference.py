@@ -153,14 +153,16 @@ def test_ch09_mdy_substitute(run):
 
 
 def test_ch10_merge_in_flags(run):
+    from datasets.create_datasets import work
+
     r = run("10-11")
-    emp = lpd("employee") if learn.exists("employee") else None
+    emp, hours = set(spark_pd(work("employee"))["ID"]), set(spark_pd(work("hours"))["ID"])
     both = spark_pd(r["in_both"])
     missing = spark_pd(r["missing_name"])
     assert list(missing.columns) == ["ID", "JobClass", "Hours"]
     assert "Name" in both.columns
-    if emp is not None:
-        assert set(both["ID"]) <= set(emp["ID"])
+    assert both["ID"].tolist() == sorted(emp & hours) and len(both)
+    assert missing["ID"].tolist() == sorted(hours - emp) and len(missing)
 
 
 def test_ch11_numeric_functions(run):
