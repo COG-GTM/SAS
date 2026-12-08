@@ -50,6 +50,6 @@ def test_program_runs(run, entry):
     for key, value in result.items():
         if isinstance(value, DataFrame):
             assert value.columns, key
-            value.count()
+            value.collect()
         elif isinstance(value, pd.DataFrame):
             assert len(value.columns), key

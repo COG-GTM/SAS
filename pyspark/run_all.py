@@ -32,7 +32,7 @@ def main(argv: list[str]) -> int:
             try:
                 for value in (prog.func() or {}).values():
                     if isinstance(value, DataFrame):
-                        value.count()
+                        value.collect()
                 print(f"ok    {name:22} {prog.number:7} {prog.name} ({time.time() - start:.1f}s)")
             except Exception:  # noqa: BLE001
                 failures += 1
